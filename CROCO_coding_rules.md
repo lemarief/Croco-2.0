@@ -38,32 +38,10 @@ The words <span class="smallcaps">must</span>, <span class="smallcaps">must not<
 
 **[S2] MUST** Lowercase for all Fortran keywords, intrinsics and identifiers. Indentation of 2 spaces, no tabs. Lines are at most 100 characters (the standard limit is 132).
 
-**[S3] MUST** Naming: all public entities of a module carry the family prefix of Table <a href="#tab:families" data-reference-type="ref" data-reference="tab:families">1</a> (`ocn_`, `bgc_`, `sed_`, `abl_`, `cor_`, `cpl_`); module names are defined in Section <a href="#sec:org" data-reference-type="ref" data-reference="sec:org">2</a>. Names are in English, in `snake_case`. Type names end in `_t` (e.g. `grid_t`); module names do not. The kind parameters of `cor_kinds` (`wp`, `sp`, `ip`, `lp`, `bp`) are exempt from the prefix. Local variables, loop indices and dummy arguments follow the DOCTOR convention of Section <a href="#sec:doctor" data-reference-type="ref" data-reference="sec:doctor">1.4</a> instead.
+**[S3] MUST** Naming: all public entities of a module carry the family prefix of Table <a href="#tab:families" data-reference-type="ref" data-reference="tab:families">1</a> (`ocn_`, `bgc_`, `sed_`, `abl_`, `cor_`, `cpl_`); module names are defined in Section <a href="#sec:org" data-reference-type="ref" data-reference="sec:org">2</a>. Names are in English, in `snake_case`. Type names end in `_t` (e.g. `grid_t`); module names do not. The kind parameters of `cor_kinds` (`wp`, `sp`, `ip`, `lp`, `bp`) are exempt from the prefix. 
 
-**[S4] SHOULD** After the DOCTOR prefix (S5), mathematical variables from the literature may keep their short conventional name (`pu`, `pv`, `pssh`, `zrho`), provided their meaning, unit and shape are documented at the declaration (see Section <a href="#sec:doc" data-reference-type="ref" data-reference="sec:doc">13</a>).
+## Variable naming: DOCTOR convention  (à discuter)
 
-## Variable naming: DOCTOR convention
-
-Local names follow the type-prefix convention of the ECMWF DOCTOR norm, as used in NEMO: the first letter(s) of a name tell the reader the *type* and the *status* (local, dummy argument, parameter) of the variable without looking at its declaration. This is especially useful in kernels, where a reader must tell at a glance which arrays are inputs received from the caller and which are private temporaries.
-
-**[S5] MUST** Names of local variables, loop indices, dummy arguments and local named constants (`parameter`) begin with the prefix given in Table <a href="#tab:doctor" data-reference-type="ref" data-reference="tab:doctor">[tab:doctor]</a>, followed by a descriptive English name: `zflux_x`, `pdensity`, `kkts`, `istat`. The base type determines the prefix, not the kind (a `real(sp)` and a `real(wp)` local both start with `z`).
-
-| Status | integer | real | logical | character | complex |
-|---|---:|---:|---:|---:|---:|
-| Local variable | `i` | `z` | `ll` | `cl` | `yl` |
-| Loop index | `j` | – | – | – | – |
-| Dummy argument | `k` | `p` | `ld` | `cd` | `yd` |
-| Local parameter | `jp` | `pp` | `lp` | `cp` | `yp` |
-
-**[S6] MUST** The three space loops use the indices `ji` (first horizontal), `jj` (second horizontal) and `jk` (vertical), in this nesting order from innermost to outermost (`A1`). Other loop indices also begin with `j` (`jt`, `jtrc`, …).
-
-**[S7] MUST** Derived-type objects are prefixed `td` (dummy argument) or `tl` (local variable), e.g. `tdgrid`, `tdstate`, `tlwork`. This is a project extension: the NEMO guide has no rule for structures. Components of derived types carry no prefix (`tdgrid%mask`).
-
-**[S8] MUST** A name that happens to begin with a reserved prefix letter is still prefixed: the real dummy argument holding a diffusivity `kappa` is called `pkappa`, the local `real` `pressure` is called `zpressure`.
-
-**[S9] MUST** The convention applies to all procedures (including kernels, tests and tools) and **does not** apply to: (i) public entities of modules (S3); (ii) components of derived types; (iii) the kind parameters of `cor_kinds`; (iv) dummy arguments of `bind(C)` procedures in the `<comp>_capi` modules, whose names follow the C header of the component so that both can be read side by side (their local variables do follow S5).
-
-**[S10] SHOULD** When a bound or index argument is part of a family (Section <a href="#sec:arrays" data-reference-type="ref" data-reference="sec:arrays">7</a>, `A2`), the family keeps its letters after the prefix: memory bounds `kims, kime, kjms, kjme, kkms, kkme`, run bounds `kits, kite, kjts, kjte, kkts, kkte`.
 
 ## Code organisation
 
